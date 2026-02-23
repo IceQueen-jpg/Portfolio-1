@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Aniema Enang — UI/UX Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#1a1a2e;
+  --purple:#7c5cbf;
+  --purple-mid:#9b7dd4;
+  --purple-light:#c4aee8;
+  --purple-pale:#f0ebfb;
+  --blue:#4a7ab5;
+  --blue-light:#7aaed6;
+  --blue-pale:#e8f2fa;
+  --gray-dark:#374151;
+  --gray:#6b7280;
+  --gray-light:#d1d5db;
+  --gray-pale:#f9fafb;
+  --white:#ffffff;
+  --border:rgba(124,92,191,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:'Inter',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 6vw;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1rem;color:var(--ink);letter-spacing:0.01em}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{text-decoration:none;font-size:0.78rem;font-weight:500;color:var(--gray);letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--purple)}
+.nav-cta{background:var(--ink);color:white!important;padding:0.5rem 1.2rem;border-radius:3px;transition:background 0.2s!important}
+.nav-cta:hover{background:var(--purple)!important;color:white!important}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:8rem 6vw 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:10%;right:-5%;width:40vw;height:40vw;border-radius:50%;background:radial-gradient(circle,rgba(124,92,191,0.07) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{display:flex;align-items:center;gap:0.6rem;font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:1.25rem}
+.hero-eyebrow span{width:28px;height:1px;background:var(--purple);display:block}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5vw,4.2rem);line-height:1.1;font-weight:400;color:var(--ink);margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--purple)}
+.hero-sub{font-size:1rem;color:var(--gray);max-width:440px;margin-bottom:2rem;line-height:1.75}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 1.75rem;background:var(--ink);color:white;text-decoration:none;font-size:0.85rem;font-weight:500;border-radius:3px;transition:all 0.25s;letter-spacing:0.02em}
+.btn-primary:hover{background:var(--purple);transform:translateY(-2px)}
+.btn-outline{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 1.75rem;border:1.5px solid var(--gray-light);color:var(--gray-dark);text-decoration:none;font-size:0.85rem;font-weight:500;border-radius:3px;transition:all 0.25s}
+.btn-outline:hover{border-color:var(--purple);color:var(--purple)}
+
+/* HERO MOCKUP - NativeTongue App */
+.hero-mockup{position:relative;display:flex;justify-content:center;align-items:center}
+.browser-frame{width:100%;max-width:480px;background:var(--white);border-radius:12px;box-shadow:0 25px 80px rgba(26,26,46,0.15),0 8px 25px rgba(124,92,191,0.1);overflow:hidden;border:1px solid rgba(0,0,0,0.06)}
+.browser-bar{background:#f3f4f6;padding:0.6rem 0.85rem;display:flex;align-items:center;gap:0.5rem;border-bottom:1px solid #e5e7eb}
+.browser-dots{display:flex;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.red{background:#ff5f57}.dot.yellow{background:#febc2e}.dot.green{background:#28c840}
+.browser-url{flex:1;background:white;border-radius:4px;padding:0.25rem 0.6rem;font-size:0.7rem;color:var(--gray);margin:0 0.5rem;border:1px solid #e5e7eb}
+.app-body{padding:0}
+
+/* NativeTongue UI inside browser */
+.nt-header{background:var(--ink);padding:0.85rem 1.2rem;display:flex;align-items:center;justify-content:space-between}
+.nt-logo{font-family:'Playfair Display',serif;font-size:1rem;color:white;font-style:italic}
+.nt-nav-items{display:flex;gap:0.85rem}
+.nt-nav-items span{font-size:0.65rem;color:rgba(255,255,255,0.5);font-weight:500;letter-spacing:0.05em;cursor:pointer}
+.nt-nav-items span.active{color:var(--purple-light)}
+
+.nt-main{padding:1.2rem}
+.nt-lang-bar{display:flex;align-items:center;justify-content:space-between;background:var(--gray-pale);border-radius:8px;padding:0.5rem 0.75rem;margin-bottom:1rem;font-size:0.72rem;font-weight:600}
+.nt-lang{color:var(--ink);letter-spacing:0.05em}
+.nt-swap{width:24px;height:24px;background:var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:white}
+.nt-panels{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:0.75rem}
+.nt-panel{background:white;border:1.5px solid var(--gray-light);border-radius:8px;padding:0.75rem}
+.nt-panel.active{border-color:var(--purple)}
+.nt-panel-label{font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);margin-bottom:0.4rem}
+.nt-text{font-size:0.72rem;color:var(--ink);line-height:1.5;min-height:50px}
+.nt-text.placeholder{color:var(--gray-light);font-style:italic}
+.nt-result{font-size:0.72rem;color:var(--purple);font-weight:500;line-height:1.5}
+.nt-actions{display:flex;gap:0.4rem}
+.nt-btn{padding:0.4rem 0.85rem;border-radius:5px;font-size:0.68rem;font-weight:600;border:none;cursor:pointer}
+.nt-btn.primary{background:var(--purple);color:white;flex:1}
+.nt-btn.secondary{background:var(--gray-pale);color:var(--gray-dark)}
+
+.nt-history{margin-top:0.75rem;border-top:1px solid var(--gray-light);padding-top:0.65rem}
+.nt-history-label{font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);margin-bottom:0.4rem}
+.nt-history-item{display:flex;justify-content:space-between;align-items:center;padding:0.3rem 0;border-bottom:1px solid #f3f4f6;font-size:0.65rem}
+.nt-history-orig{color:var(--gray)}
+.nt-history-trans{color:var(--ink);font-weight:500}
+
+/* ABOUT */
+.about{padding:7rem 6vw;background:var(--gray-pale)}
+.about-inner{max-width:1100px;margin:0 auto}
+.section-eyebrow{font-size:0.7rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--purple);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem}
+.section-eyebrow::after{content:'';width:30px;height:1px;background:var(--purple-light);display:block}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:400;color:var(--ink);line-height:1.2;margin-bottom:2.5rem}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start}
+.about-text p{color:var(--gray);margin-bottom:1.1rem;font-size:0.95rem;line-height:1.8}
+.about-text p strong{color:var(--ink);font-weight:600}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem}
+.skill-pill{background:white;border:1px solid var(--border);border-radius:6px;padding:0.6rem 0.85rem;display:flex;justify-content:space-between;align-items:center}
+.skill-name{font-size:0.82rem;font-weight:500;color:var(--ink)}
+.skill-cat{font-size:0.62rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--purple);background:var(--purple-pale);padding:0.15rem 0.45rem;border-radius:100px}
+
+/* PROJECTS */
+.projects{padding:7rem 6vw}
+.projects-inner{max-width:1100px;margin:0 auto}
+.project-item{margin-bottom:6rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.project-item:nth-child(even){direction:rtl}
+.project-item:nth-child(even)>*{direction:ltr}
+.project-content{}
+.project-num{font-family:'Playfair Display',serif;font-size:4rem;color:var(--purple-pale);line-height:1;font-style:italic;margin-bottom:0.25rem}
+.project-type-tag{display:inline-flex;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--purple);background:var(--purple-pale);padding:0.25rem 0.6rem;border-radius:2px;margin-bottom:0.75rem}
+.project-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem;line-height:1.25}
+.project-sub{font-size:0.82rem;font-weight:500;color:var(--gray);margin-bottom:1rem;font-style:italic}
+.case-study{background:var(--gray-pale);border-radius:8px;padding:1.25rem;margin-bottom:1.25rem}
+.case-row{margin-bottom:0.75rem}
+.case-row:last-child{margin-bottom:0}
+.case-label{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--purple);margin-bottom:0.25rem}
+.case-text{font-size:0.82rem;color:var(--gray-dark);line-height:1.65}
+.project-tags{display:flex;flex-wrap:wrap;gap:0.35rem}
+.ptag{font-size:0.68rem;font-weight:500;color:var(--gray);background:var(--gray-pale);border:1px solid var(--gray-light);padding:0.2rem 0.55rem;border-radius:2px}
+
+/* SCREEN MOCKUPS */
+.screen-wrap{position:relative}
+.screen-shadow{border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(26,26,46,0.12),0 6px 20px rgba(0,0,0,0.06);border:1px solid rgba(0,0,0,0.05)}
+
+/* Dashboard Mockup */
+.dash-app{background:#0f1117;min-height:300px;font-size:0;display:grid;grid-template-columns:60px 1fr}
+.dash-sidebar{background:#1a1d27;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.dash-ico{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;font-size:0.55rem;color:rgba(255,255,255,0.3);cursor:pointer}
+.dash-ico.active{background:var(--purple);color:white}
+.dash-content{padding:14px;font-size:initial}
+.dash-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dash-title{font-size:0.72rem;font-weight:600;color:white;font-family:'Inter',sans-serif}
+.dash-date{font-size:0.6rem;color:rgba(255,255,255,0.3)}
+.dash-kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.kpi{background:#1a1d27;border-radius:6px;padding:8px}
+.kpi-label{font-size:0.55rem;color:rgba(255,255,255,0.35);margin-bottom:2px;text-transform:uppercase;letter-spacing:0.05em}
+.kpi-val{font-size:0.9rem;font-weight:700;color:white;font-family:'Inter',sans-serif}
+.kpi-change{font-size:0.55rem;color:#34d399}
+.dash-chart-area{background:#1a1d27;border-radius:6px;padding:8px;margin-bottom:8px;height:70px;position:relative;overflow:hidden}
+.chart-label{font-size:0.55rem;color:rgba(255,255,255,0.35);margin-bottom:6px}
+.chart-bars{display:flex;align-items:flex-end;gap:3px;height:45px}
+.cbar{flex:1;border-radius:2px 2px 0 0;background:var(--purple);opacity:0.6}
+.cbar.high{opacity:1;background:var(--purple-mid)}
+.dash-table{background:#1a1d27;border-radius:6px;overflow:hidden}
+.dt-head{display:grid;grid-template-columns:2fr 1fr 1fr;padding:5px 8px;background:#22253a}
+.dt-head span,.dt-row span{font-size:0.55rem;font-weight:600;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.05em}
+.dt-row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:5px 8px;border-top:1px solid rgba(255,255,255,0.04)}
+.dt-row span:first-child{color:rgba(255,255,255,0.75);font-weight:400}
+.dt-badge{display:inline-block;padding:1px 5px;border-radius:100px;font-size:0.5rem;font-weight:600;background:rgba(52,211,153,0.15);color:#34d399}
+.dt-badge.warn{background:rgba(251,191,36,0.15);color:#fbbf24}
+
+/* Bloom Social App */
+.phone-frame{width:200px;margin:0 auto;background:#0d0d14;border-radius:24px;border:2px solid #2a2a3e;padding:12px 0 6px;box-shadow:0 25px 70px rgba(0,0,0,0.3)}
+.phone-notch{width:50px;height:8px;background:#0d0d14;border-radius:100px;margin:0 auto 10px;background:#1a1a2e;border:1px solid #2a2a3e}
+.phone-screen{background:#0d0d14;padding:0 10px}
+.ph-topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ph-title{font-size:0.65rem;font-weight:700;color:white}
+.ph-icon{width:20px;height:20px;border-radius:50%;background:rgba(124,92,191,0.3)}
+.ph-stories{display:flex;gap:6px;margin-bottom:10px;overflow:hidden}
+.story{display:flex;flex-direction:column;align-items:center;gap:3px}
+.story-ring{width:32px;height:32px;border-radius:50%;border:2px solid var(--purple);padding:2px}
+.story-avatar{width:100%;height:100%;border-radius:50%;background:linear-gradient(135deg,var(--purple-mid),var(--blue-light))}
+.story-name{font-size:0.42rem;color:rgba(255,255,255,0.5);text-align:center}
+.ph-post{background:#1a1a2e;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.post-head{display:flex;align-items:center;gap:5px;padding:6px 8px}
+.post-avatar{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--purple))}
+.post-name{font-size:0.55rem;font-weight:600;color:white}
+.post-time{font-size:0.48rem;color:rgba(255,255,255,0.3);margin-left:auto}
+.post-img{height:80px;background:linear-gradient(135deg,#1e1a38,#2a1f4a)}
+.post-img-2{background:linear-gradient(135deg,#1a2a38,#1e3850)}
+.post-actions{display:flex;gap:8px;padding:6px 8px;align-items:center}
+.post-act{font-size:0.48rem;color:rgba(255,255,255,0.4);display:flex;align-items:center;gap:2px}
+.post-act.liked{color:var(--purple-light)}
+.post-caption{padding:0 8px 6px;font-size:0.5rem;color:rgba(255,255,255,0.5);line-height:1.4}
+.ph-navbar{display:flex;justify-content:space-around;padding:8px 0 2px;border-top:1px solid rgba(255,255,255,0.06);margin-top:4px}
+.ph-nav{font-size:0.5rem;color:rgba(255,255,255,0.25);display:flex;flex-direction:column;align-items:center;gap:2px}
+.ph-nav.active{color:var(--purple-light)}
+.ph-nav-dot{width:14px;height:3px;border-radius:2px;background:currentColor;opacity:0.5}
+
+/* Nexora Landing Page Mockup */
+.nexora{background:white;min-height:280px;overflow:hidden}
+.nx-nav{background:white;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f3f4f6}
+.nx-logo{font-size:0.7rem;font-weight:700;color:var(--ink);letter-spacing:-0.02em}
+.nx-logo span{color:var(--purple)}
+.nx-nav-links{display:flex;gap:10px}
+.nx-nav-links span{font-size:0.55rem;color:var(--gray);font-weight:500}
+.nx-cta-sm{background:var(--purple);color:white;font-size:0.55rem;padding:3px 8px;border-radius:3px;font-weight:600}
+.nx-hero{padding:20px 14px 16px;background:linear-gradient(135deg,#fafafa 0%,#f0ebfb 100%)}
+.nx-badge{display:inline-flex;background:var(--purple-pale);color:var(--purple);font-size:0.55rem;font-weight:700;padding:2px 8px;border-radius:100px;letter-spacing:0.05em;margin-bottom:8px}
+.nx-h1{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ink);line-height:1.25;margin-bottom:6px;font-weight:600}
+.nx-h1 span{color:var(--purple);font-style:italic}
+.nx-sub{font-size:0.6rem;color:var(--gray);line-height:1.5;max-width:200px;margin-bottom:10px}
+.nx-btns{display:flex;gap:5px}
+.nx-btn{font-size:0.58rem;font-weight:600;padding:4px 10px;border-radius:3px}
+.nx-btn.solid{background:var(--purple);color:white}
+.nx-btn.ghost{border:1.5px solid var(--gray-light);color:var(--gray-dark)}
+.nx-features{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:12px 14px;background:white}
+.nx-feat{padding:8px;border-radius:5px;border:1px solid #f3f4f6}
+.nx-feat-icon{width:18px;height:18px;border-radius:4px;background:var(--purple-pale);margin-bottom:4px;display:flex;align-items:center;justify-content:center}
+.nx-feat-icon-inner{width:8px;height:8px;border-radius:2px;background:var(--purple)}
+.nx-feat-title{font-size:0.6rem;font-weight:600;color:var(--ink);margin-bottom:2px}
+.nx-feat-text{font-size:0.52rem;color:var(--gray);line-height:1.4}
+.nx-social-proof{background:var(--gray-pale);padding:8px 14px;display:flex;align-items:center;gap:8px}
+.nx-avatars{display:flex}
+.nx-av{width:18px;height:18px;border-radius:50%;border:2px solid white;background:linear-gradient(135deg,var(--purple-mid),var(--blue));margin-right:-5px}
+.nx-proof-text{font-size:0.55rem;color:var(--gray);line-height:1.3}
+.nx-proof-text strong{color:var(--ink)}
+
+/* CONTACT */
+.contact{background:var(--ink);padding:7rem 6vw;text-align:center;color:white}
+.contact .section-eyebrow{color:var(--purple-light);justify-content:center}
+.contact .section-eyebrow::after{display:none}
+.contact h2{color:white;margin-bottom:1rem}
+.contact p{color:rgba(255,255,255,0.5);max-width:400px;margin:0 auto 2.5rem;font-size:0.95rem}
+.contact-card{display:inline-flex;flex-direction:column;align-items:center;gap:1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:2rem 3rem}
+.contact-email{font-family:'Playfair Display',serif;font-size:1.3rem;color:white;font-style:italic}
+.contact-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.8rem 2rem;background:var(--purple);color:white;text-decoration:none;border-radius:4px;font-size:0.85rem;font-weight:500;transition:all 0.25s}
+.contact-btn:hover{background:var(--purple-mid);transform:translateY(-2px)}
+
+footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.05);padding:1.5rem 6vw;display:flex;justify-content:space-between}
+footer p{font-size:0.72rem;color:rgba(255,255,255,0.2)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{animation:fadeUp 0.5s ease both}
+.hero h1{animation:fadeUp 0.6s 0.1s ease both}
+.hero-sub{animation:fadeUp 0.6s 0.2s ease both}
+.hero-btns{animation:fadeUp 0.6s 0.3s ease both}
+.hero-mockup{animation:fadeUp 0.8s 0.2s ease both}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--gray-light),transparent);margin:0 6vw}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding:6rem 6vw 4rem}
+  .hero-mockup{display:none}
+  .about-grid,.project-item{grid-template-columns:1fr;gap:2.5rem}
+  .project-item:nth-child(even){direction:ltr}
+  .skills-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Aniema Enang</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:ayomidenang@gmail.com" class="nav-links"><a href="mailto:ayomidenang@gmail.com" class="btn-outline" style="font-size:0.75rem;padding:0.45rem 1rem">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow"><span></span>UI/UX Design & Front-End Development</div>
+    <h1>Designing with<br/><em>empathy.</em><br/>Building with code.</h1>
+    <p class="hero-sub">I'm Aniema — a CS student who sits at the intersection of design and development. I don't just make things beautiful; I understand how they get built.</p>
+    <div class="hero-btns">
+      <a href="#work" class="btn-primary">View My Work →</a>
+      <a href="mailto:ayomidenang@gmail.com" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+
+  <!-- NativeTongue App Mockup -->
+  <div class="hero-mockup">
+    <div class="browser-frame">
+      <div class="browser-bar">
+        <div class="browser-dots">
+          <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+        </div>
+        <div class="browser-url">nativetongue.app/translate</div>
+      </div>
+      <div class="app-body">
+        <div class="nt-header">
+          <div class="nt-logo">NativeTongue</div>
+          <div class="nt-nav-items">
+            <span class="active">Translate</span>
+            <span>History</span>
+            <span>About</span>
+          </div>
+        </div>
+        <div class="nt-main">
+          <div class="nt-lang-bar">
+            <span class="nt-lang">NIGERIAN PIDGIN</span>
+            <div class="nt-swap">⇄</div>
+            <span class="nt-lang">ENGLISH</span>
+          </div>
+          <div class="nt-panels">
+            <div class="nt-panel active">
+              <div class="nt-panel-label">Input</div>
+              <div class="nt-text">How you dey? I wan chop something.</div>
+            </div>
+            <div class="nt-panel">
+              <div class="nt-panel-label">Translation</div>
+              <div class="nt-result">How are you? I want to eat something.</div>
+            </div>
+          </div>
+          <div class="nt-actions">
+            <button class="nt-btn secondary">Clear</button>
+            <button class="nt-btn primary">Translate</button>
+            <button class="nt-btn secondary">Copy</button>
+          </div>
+          <div class="nt-history">
+            <div class="nt-history-label">Recent</div>
+            <div class="nt-history-item"><span class="nt-history-orig">Wetin dey happen?</span><span class="nt-history-trans">What is happening?</span></div>
+            <div class="nt-history-item"><span class="nt-history-orig">E don do</span><span class="nt-history-trans">It is finished</span></div>
+            <div class="nt-history-item"><span class="nt-history-orig">Make we go</span><span class="nt-history-trans">Let us go</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="about-inner">
+    <div class="section-eyebrow">About Me</div>
+    <h2>The designer who can<br/>also read the error logs.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a <strong>Computer Science student</strong> with a deep obsession with UI/UX design. Most designers can't debug their Figma prototypes' handoff — I can write the front-end too.</p>
+        <p>My edge? I've hit real technical walls. When building NativeTongue, I ran into Colab runtime limitations, model training constraints, and API latency issues. That experience taught me to <strong>design around real constraints</strong> — not imaginary ones.</p>
+        <p>Currently seeking a <strong>UI/UX Design internship</strong> where I can contribute intentional design work and grow alongside a talented team.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-pill"><span class="skill-name">Figma</span><span class="skill-cat">Design</span></div>
+        <div class="skill-pill"><span class="skill-name">HTML / CSS</span><span class="skill-cat">Dev</span></div>
+        <div class="skill-pill"><span class="skill-name">JavaScript</span><span class="skill-cat">Dev</span></div>
+        <div class="skill-pill"><span class="skill-name">Wireframing</span><span class="skill-cat">UX</span></div>
+        <div class="skill-pill"><span class="skill-name">Prototyping</span><span class="skill-cat">UX</span></div>
+        <div class="skill-pill"><span class="skill-name">User Research</span><span class="skill-cat">UX</span></div>
+        <div class="skill-pill"><span class="skill-name">Design Systems</span><span class="skill-cat">Design</span></div>
+        <div class="skill-pill"><span class="skill-name">Python / Colab</span><span class="skill-cat">Dev</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="work" class="projects">
+  <div class="projects-inner">
+    <div class="section-eyebrow">Selected Work</div>
+    <h2>Four projects with<br/>real thinking behind them.</h2>
+
+    <!-- PROJECT 01: NativeTongue -->
+    <div class="project-item">
+      <div class="project-content">
+        <div class="project-num">01</div>
+        <div class="project-type-tag">Web App — Real Project</div>
+        <div class="project-title">NativeTongue — Pidgin to English Translator</div>
+        <div class="project-sub">Bridging language gaps for the Nigerian diaspora and beyond.</div>
+        <div class="case-study">
+          <div class="case-row">
+            <div class="case-label">Problem</div>
+            <div class="case-text">Nigerian Pidgin is spoken by 75M+ people but has almost no digital translation tools. Speakers — especially diaspora communities — needed a fast, accessible bridge to English.</div>
+          </div>
+          <div class="case-row">
+            <div class="case-label">Process & Technical Challenges</div>
+            <div class="case-text">Built in VS Code with a Python NLP backend. Hit Colab runtime limitations during model training, which forced a pivot to a lighter, faster model architecture — and taught me to design UI that gracefully handles translation latency.</div>
+          </div>
+          <div class="case-row">
+            <div class="case-label">Design Decisions</div>
+            <div class="case-text">Two-panel layout for side-by-side comparison. Clear language toggle. Translation history for repeated use patterns. Accessible contrast ratios throughout.</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span class="ptag">Python NLP</span><span class="ptag">VS Code</span><span class="ptag">UI Design</span><span class="ptag">Figma</span><span class="ptag">Accessibility</span>
+        </div>
+      </div>
+      <div class="screen-wrap">
+        <div class="screen-shadow">
+          <div class="browser-frame" style="box-shadow:none;border-radius:0;border:none">
+            <div class="browser-bar">
+              <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+              <div class="browser-url">nativetongue.app/translate</div>
+            </div>
+            <div class="app-body">
+              <div class="nt-header"><div class="nt-logo">NativeTongue</div><div class="nt-nav-items"><span class="active">Translate</span><span>History</span><span>About</span></div></div>
+              <div class="nt-main">
+                <div class="nt-lang-bar"><span class="nt-lang">NIGERIAN PIDGIN</span><div class="nt-swap">⇄</div><span class="nt-lang">ENGLISH</span></div>
+                <div class="nt-panels">
+                  <div class="nt-panel active"><div class="nt-panel-label">Input</div><div class="nt-text">Abeg help me find dis place.</div></div>
+                  <div class="nt-panel"><div class="nt-panel-label">Translation</div><div class="nt-result">Please help me find this place.</div></div>
+                </div>
+                <div class="nt-actions"><button class="nt-btn secondary">Clear</button><button class="nt-btn primary">Translate</button><button class="nt-btn secondary">Copy</button></div>
+                <div class="nt-history"><div class="nt-history-label">Recent</div>
+                  <div class="nt-history-item"><span class="nt-history-orig">How you dey?</span><span class="nt-history-trans">How are you?</span></div>
+                  <div class="nt-history-item"><span class="nt-history-orig">E don do</span><span class="nt-history-trans">It is finished</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 02: Pulse Dashboard -->
+    <div class="project-item">
+      <div class="project-content">
+        <div class="project-num">02</div>
+        <div class="project-type-tag">Web Dashboard</div>
+        <div class="project-title">Pulse — SaaS Analytics Dashboard</div>
+        <div class="project-sub">Making complex data readable for non-technical users.</div>
+        <div class="case-study">
+          <div class="case-row">
+            <div class="case-label">Problem</div>
+            <div class="case-text">Analytics platforms are notoriously overwhelming. Non-technical stakeholders needed a dashboard that surfaced key metrics without cognitive overload.</div>
+          </div>
+          <div class="case-row">
+            <div class="case-label">Design Decisions</div>
+            <div class="case-text">Dark theme reduces eye strain for daily use. Three KPI cards above the fold for immediate value. Chart hierarchy guides the eye from summary → detail. Color used semantically — not decoratively.</div>
+          </div>
+          <div class="case-row">
+            <div class="case-label">Outcome</div>
+            <div class="case-text">Reduced time-to-insight by decluttering the primary view and introducing progressive disclosure for deeper analytics.</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span class="ptag">Data Visualization</span><span class="ptag">Dark UI</span><span class="ptag">Design System</span><span class="ptag">Figma</span>
+        </div>
+      </div>
+      <div class="screen-wrap">
+        <div class="screen-shadow">
+          <div class="dash-app">
+            <div class="dash-sidebar">
+              <div class="dash-ico active">⊞</div>
+              <div class="dash-ico">↗</div>
+              <div class="dash-ico">◎</div>
+              <div class="dash-ico">≡</div>
+              <div class="dash-ico">⚙</div>
+            </div>
+            <div class="dash-content">
+              <div class="dash-topbar">
+                <div class="dash-title">Overview Dashboard</div>
+                <div class="dash-date">Feb 2025 · All channels</div>
+              </div>
+              <div class="dash-kpis">
+                <div class="kpi"><div class="kpi-label">Total Revenue</div><div class="kpi-val">$84.2K</div><div class="kpi-change">↑ 12.4%</div></div>
+                <div class="kpi"><div class="kpi-label">Active Users</div><div class="kpi-val">3,481</div><div class="kpi-change">↑ 8.1%</div></div>
+                <div class="kpi"><div class="kpi-label">Churn Rate</div><div class="kpi-val">2.3%</div><div class="kpi-change" style="color:#f87171">↓ 0.4%</div></div>
+              </div>
+              <div class="dash-chart-area">
+                <div class="chart-label">Monthly Revenue</div>
+                <div class="chart-bars">
+                  <div class="cbar" style="height:40%"></div><div class="cbar" style="height:55%"></div><div class="cbar" style="height:48%"></div><div class="cbar" style="height:70%"></div><div class="cbar" style="height:60%"></div><div class="cbar high" style="height:85%"></div><div class="cbar" style="height:72%"></div><div class="cbar" style="height:90%"></div><div class="cbar high" style="height:100%"></div>
+                </div>
+              </div>
+              <div class="dash-table">
+                <div class="dt-head"><span>Source</span><span>Users</span><span>Status</span></div>
+                <div class="dt-row"><span>Organic Search</span><span style="color:rgba(255,255,255,0.6);font-size:0.6rem">1,204</span><span><span class="dt-badge">Active</span></span></div>
+                <div class="dt-row"><span>Paid Ads</span><span style="color:rgba(255,255,255,0.6);font-size:0.6rem">891</span><span><span class="dt-badge">Active</span></span></div>
+                <div class="dt-row"><span>Referral</span><span style="color:rgba(255,255,255,0.6);font-size:0.6rem">446</span><span><span class="dt-badge warn">Review</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 03: Bloom Social -->
+    <div class="project-item">
+      <div class="project-content">
+        <div class="project-num">03</div>
+        <div class="project-type-tag">Mobile UI</div>
+        <div class="project-title">Bloom — Creator Social Platform</div>
+        <div class="project-sub">A mobile-first UI kit built for creative community and authentic connection.</div>
+        <div class="case-study">
+          <div class="case-row">
+            <div class="case-label">Problem</div>
+            <div class="case-text">Creators felt suffocated by algorithm-first platforms. Bloom needed to feel human — built around genuine expression, not performance anxiety.</div>
+          </div>
+          <div class="case-row">
+            <div class="case-label">Design Decisions</div>
+            <div class="case-text">Dark mode as default — reduces glare for late-night creative sessions. Purple accent palette connotes creativity without being aggressive. Stories ring placement follows iOS convention for zero learning curve.</div>
+          </div>
+          <div class="case-row">
+            <div class="case-label">Deliverables</div>
+            <div class="case-text">20+ screen designs including onboarding, feed, profile, explore, and notification states. Full component library in Figma.</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span class="ptag">Mobile UI</span><span class="ptag">UI Kit</span><span class="ptag">Dark Mode</span><span class="ptag">Figma</span><span class="ptag">Component Library</span>
+        </div>
+      </div>
+      <div class="screen-wrap" style="display:flex;justify-content:center">
+        <div class="screen-shadow" style="border-radius:24px">
+          <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="ph-topbar">
+                <div class="ph-title">bloom</div>
+                <div style="display:flex;gap:5px">
+                  <div class="ph-icon"></div>
+                  <div class="ph-icon" style="background:rgba(79,124,172,0.3)"></div>
+                </div>
+              </div>
+              <div class="ph-stories">
+                <div class="story"><div class="story-ring"><div class="story-avatar"></div></div><div class="story-name">Your Story</div></div>
+                <div class="story"><div class="story-ring" style="border-color:var(--blue)"><div class="story-avatar" style="background:linear-gradient(135deg,#4a7ab5,#7aaed6)"></div></div><div class="story-name">jade_c</div></div>
+                <div class="story"><div class="story-ring"><div class="story-avatar" style="background:linear-gradient(135deg,#b5804a,#d6aa7a)"></div></div><div class="story-name">reya.art</div></div>
+                <div class="story"><div class="story-ring" style="border-color:#c4aee8"><div class="story-avatar" style="background:linear-gradient(135deg,#9b7dd4,#c4aee8)"></div></div><div class="story-name">milo_m</div></div>
+              </div>
+              <div class="ph-post">
+                <div class="post-head"><div class="post-avatar"></div><div class="post-name">jade_creates</div><div class="post-time">2h ago</div></div>
+                <div class="post-img"></div>
+                <div class="post-actions">
+                  <div class="post-act liked">♥ 142</div>
+                  <div class="post-act">💬 18</div>
+                  <div class="post-act" style="margin-left:auto">↗</div>
+                </div>
+                <div class="post-caption">New piece — "Midnight Garden" 🌿 took 3 weeks but worth every hour.</div>
+              </div>
+              <div class="ph-post">
+                <div class="post-head"><div class="post-avatar" style="background:linear-gradient(135deg,var(--blue),#7aaed6)"></div><div class="post-name">reya.art</div><div class="post-time">5h ago</div></div>
+                <div class="post-img post-img-2"></div>
+                <div class="post-actions">
+                  <div class="post-act liked">♥ 89</div>
+                  <div class="post-act">💬 7</div>
+                  <div class="post-act" style="margin-left:auto">↗</div>
+                </div>
+              </div>
+              <div class="ph-navbar">
+                <div class="ph-nav active"><div class="ph-nav-dot"></div>Home</div>
+                <div class="ph-nav"><div class="ph-nav-dot"></div>Explore</div>
+                <div class="ph-nav"><div class="ph-nav-dot"></div>Create</div>
+                <div class="ph-nav"><div class="ph-nav-dot"></div>Profile</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 04: Nexora Landing -->
+    <div class="project-item">
+      <div class="project-content">
+        <div class="project-num">04</div>
+        <div class="project-type-tag">Landing Page Redesign</div>
+        <div class="project-title">Nexora — SaaS Landing Page Redesign</div>
+        <div class="project-sub">From cluttered to converting in a single design pass.</div>
+        <div class="case-study">
+          <div class="case-row">
+            <div class="case-label">Problem</div>
+            <div class="case-text">The original Nexora page buried the value proposition under three paragraphs of jargon. Visitors left before they understood what the product did.</div>
+          </div>
+          <div class="case-row">
+            <div class="case-label">UX Audit Findings</div>
+            <div class="case-text">No clear hero headline. CTA below the fold. Feature list with no visual hierarchy. No social proof until page 3. Fixed all four in the redesign.</div>
+          </div>
+          <div class="case-row">
+            <div class="case-label">Design Decisions</div>
+            <div class="case-text">One bold italic headline immediately communicates value. Social proof (user count) in the hero. Three feature cards scannable in 10 seconds. Single primary CTA — no decision fatigue.</div>
+          </div>
+        </div>
+        <div class="project-tags">
+          <span class="ptag">UX Audit</span><span class="ptag">Conversion Design</span><span class="ptag">Figma</span><span class="ptag">A/B Concepts</span>
+        </div>
+      </div>
+      <div class="screen-wrap">
+        <div class="screen-shadow">
+          <div class="browser-frame" style="box-shadow:none;border-radius:0;border:none">
+            <div class="browser-bar">
+              <div class="browser-dots"><div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div></div>
+              <div class="browser-url">nexora.io — Redesigned</div>
+            </div>
+            <div class="nexora">
+              <div class="nx-nav">
+                <div class="nx-logo">nex<span>ora</span></div>
+                <div class="nx-nav-links"><span>Product</span><span>Pricing</span><span>Docs</span></div>
+                <div class="nx-cta-sm">Start Free</div>
+              </div>
+              <div class="nx-hero">
+                <div class="nx-badge">✦ Now in Public Beta</div>
+                <div class="nx-h1">Ship faster.<br/><span>Worry less.</span></div>
+                <div class="nx-sub">Nexora gives your team the analytics clarity to make confident decisions — no data degree required.</div>
+                <div class="nx-btns">
+                  <div class="nx-btn solid">Get Started Free</div>
+                  <div class="nx-btn ghost">Watch Demo</div>
+                </div>
+              </div>
+              <div class="nx-social-proof">
+                <div class="nx-avatars"><div class="nx-av"></div><div class="nx-av" style="background:linear-gradient(135deg,var(--blue),#7aaed6)"></div><div class="nx-av" style="background:linear-gradient(135deg,#b5804a,#d6aa7a)"></div></div>
+                <div class="nx-proof-text"><strong>2,400+ teams</strong> already making smarter decisions.</div>
+              </div>
+              <div class="nx-features">
+                <div class="nx-feat"><div class="nx-feat-icon"><div class="nx-feat-icon-inner"></div></div><div class="nx-feat-title">Real-time Data</div><div class="nx-feat-text">Live dashboards that update as your users act.</div></div>
+                <div class="nx-feat"><div class="nx-feat-icon" style="background:var(--blue-pale)"><div class="nx-feat-icon-inner" style="background:var(--blue)"></div></div><div class="nx-feat-title">Easy Reports</div><div class="nx-feat-text">One-click exports for any stakeholder.</div></div>
+                <div class="nx-feat"><div class="nx-feat-icon"><div class="nx-feat-icon-inner"></div></div><div class="nx-feat-title">No-Code Setup</div><div class="nx-feat-text">Connect your stack in under 5 minutes.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="section-eyebrow">Get In Touch</div>
+  <h2>Let's work together.</h2>
+  <p>Actively seeking UI/UX design internship opportunities. If you like what you see — I'd love to hear from you.</p>
+  <div class="contact-card">
+    <div class="contact-email">ayomidenang@gmail.com</div>
+    <a href="mailto:ayomidenang@gmail.com" class="contact-btn">Send Me an Email →</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Aniema Enang</p>
+  <p>Designed with intention.</p>
+</footer>
+
+</body>
+</html>
